@@ -1,25 +1,30 @@
 import { ProfileUI } from '@ui-pages';
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { updateUser } from '../../services/slices/userSlice';
+import { AppDispatch, RootState } from '../../services/store';
 
 export const Profile: FC = () => {
-  /** TODO: взять переменную из стора */
-  const user = {
-    name: '',
-    email: ''
-  };
-
-  const [formValue, setFormValue] = useState({
-    name: user.name,
-    email: user.email,
+  const dispatch = useDispatch<AppDispatch>();
+  const user = useSelector((state: RootState) => state.user.user);
+  const [initialForm, setInitialForm] = useState({
+    name: user?.name || '',
+    email: user?.email || '',
     password: ''
   });
 
+  const [formValue, setFormValue] = useState(initialForm);
+
   useEffect(() => {
-    setFormValue((prevState) => ({
-      ...prevState,
-      name: user?.name || '',
-      email: user?.email || ''
-    }));
+    if (user) {
+      const newInitial = {
+        name: user.name || '',
+        email: user.email || '',
+        password: ''
+      };
+      setInitialForm(newInitial);
+      setFormValue(newInitial);
+    }
   }, [user]);
 
   const isFormChanged =
@@ -27,17 +32,48 @@ export const Profile: FC = () => {
     formValue.email !== user?.email ||
     !!formValue.password;
 
-  const handleSubmit = (e: SyntheticEvent) => {
+  const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
+    if (!isFormChanged) return;
+
+    try {
+      const updateData: { name?: string; email?: string; password?: string } =
+        {};
+
+      if (formValue.name !== initialForm.name) {
+        updateData.name = formValue.name;
+      }
+
+      if (formValue.email !== initialForm.email) {
+        updateData.email = formValue.email;
+      }
+
+      if (formValue.password !== '') {
+        updateData.password = formValue.password;
+      }
+
+      const result = await dispatch(updateUser(updateData)).unwrap();
+
+      if (result.user) {
+        setInitialForm({
+          name: result.user.name || formValue.name,
+          email: result.user.email || formValue.email,
+          password: ''
+        });
+
+        setFormValue((prev) => ({
+          ...prev,
+          password: ''
+        }));
+      }
+    } catch (error) {
+      console.error('Ошибка: ', error);
+    }
   };
 
   const handleCancel = (e: SyntheticEvent) => {
     e.preventDefault();
-    setFormValue({
-      name: user.name,
-      email: user.email,
-      password: ''
-    });
+    setFormValue(initialForm);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -56,6 +92,4 @@ export const Profile: FC = () => {
       handleInputChange={handleInputChange}
     />
   );
-
-  return null;
 };

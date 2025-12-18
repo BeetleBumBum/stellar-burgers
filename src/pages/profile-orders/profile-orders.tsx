@@ -1,10 +1,22 @@
 import { ProfileOrdersUI } from '@ui-pages';
-import { TOrder } from '@utils-types';
-import { FC } from 'react';
+import { FC, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchOrders } from '../../services/slices/profileFeedSlice';
+import { AppDispatch, RootState } from '../../services/store';
 
 export const ProfileOrders: FC = () => {
-  /** TODO: взять переменную из стора */
-  const orders: TOrder[] = [];
+  const dispatch = useDispatch<AppDispatch>();
+
+  const orders = useSelector((state: RootState) => state.profileFeed.orders);
+  const error = useSelector((state: RootState) => state.profileFeed.error);
+
+  useEffect(() => {
+    dispatch(fetchOrders());
+  }, [dispatch]);
+
+  if (error) {
+    return <p className='text'>{error}</p>;
+  }
 
   return <ProfileOrdersUI orders={orders} />;
 };
