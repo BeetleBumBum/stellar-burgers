@@ -1,13 +1,14 @@
 import { Preloader } from '@ui';
 import { FeedUI } from '@ui-pages';
 import { FC, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from '../../services/store';
 import { fetchFeeds } from '../../services/slices/feedSlice';
-import { AppDispatch, RootState } from 'src/services/store';
+import { getFeeds } from '@selectors';
 
 export const Feed: FC = () => {
-  const dispatch = useDispatch<AppDispatch>();
-  const { orders } = useSelector((state: RootState) => state.feed);
+  const dispatch = useDispatch();
+
+  const orders = useSelector(getFeeds);
 
   useEffect(() => {
     dispatch(fetchFeeds());

@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { TOrder } from '../../utils/types';
 import { orderBurgerApi, getOrderByNumberApi } from '../../utils/burger-api';
+import { clearConstructor } from './constructorSlice';
 
 export const createOrder = createAsyncThunk(
   'order/create',
@@ -13,6 +14,8 @@ export const createOrder = createAsyncThunk(
       if (!orderForFeed.orders || orderForFeed.orders.length === 0) {
         console.error('Ошибка: заказ не найден');
       }
+
+      dispatch(clearConstructor());
 
       return newOrder;
     } catch (error) {

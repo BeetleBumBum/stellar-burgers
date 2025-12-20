@@ -1,6 +1,8 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useSelector } from '../../services/store';
 import { FC, ReactElement } from 'react';
+import { getAuthChecked, getUser } from '@selectors';
+import { Preloader } from '@ui';
 
 interface ProtectedRouteProps {
   onlyUnAuth?: boolean;
@@ -11,11 +13,13 @@ export const ProtectedRoute: FC<ProtectedRouteProps> = ({
   onlyUnAuth = false,
   children
 }) => {
-  const { user, isAuthChecked } = useSelector((state) => state.user);
+  const user = useSelector(getUser);
+  const isAuthChecked = useSelector(getAuthChecked);
+
   const location = useLocation();
 
   if (!isAuthChecked) {
-    return <div>Загрузка...</div>;
+    return <Preloader />;
   }
 
   if (onlyUnAuth && user) {

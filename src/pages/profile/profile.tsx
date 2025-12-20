@@ -1,12 +1,13 @@
 import { ProfileUI } from '@ui-pages';
 import { FC, SyntheticEvent, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from '../../services/store';
 import { updateUser } from '../../services/slices/userSlice';
-import { AppDispatch, RootState } from '../../services/store';
+import { getUser } from '@selectors';
 
 export const Profile: FC = () => {
-  const dispatch = useDispatch<AppDispatch>();
-  const user = useSelector((state: RootState) => state.user.user);
+  const dispatch = useDispatch();
+  const user = useSelector(getUser);
+
   const [initialForm, setInitialForm] = useState({
     name: user?.name || '',
     email: user?.email || '',

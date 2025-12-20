@@ -3,24 +3,27 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from '../../services/store';
 import { BurgerConstructorUI } from '@ui';
 import { clearOrder, createOrder } from '../../services/slices/orderSlice';
-import {
-  clearConstructor,
-  removeIngredient
-} from '../../services/slices/constructorSlice';
+import { removeIngredient } from '../../services/slices/constructorSlice';
 import { TIngredient } from '../../utils/types';
+import {
+  getConstructorBun,
+  getConstructorIngredients,
+  getCurrentOrder,
+  getOrderLoading,
+  getUser
+} from '@selectors';
 
 export const BurgerConstructor: FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const { user } = useSelector((state) => state.user);
-  const constructorState = useSelector((state) => state.burgerConstructor);
-  const orderRequest = useSelector((state) => state.order.loading);
-  const orderModalData = useSelector((state) => state.order.currentOrder);
+  const user = useSelector(getUser);
+  const orderRequest = useSelector(getOrderLoading);
+  const orderModalData = useSelector(getCurrentOrder);
 
-  const bun = constructorState?.bun || null;
-  const ingredients = constructorState?.ingredients || [];
+  const bun = useSelector(getConstructorBun);
+  const ingredients = useSelector(getConstructorIngredients);
 
   const onOrderClick = () => {
     if (!user) {
@@ -40,6 +43,7 @@ export const BurgerConstructor: FC = () => {
     const ingredientIds: string[] = [];
 
     ingredientIds.push(bun._id);
+    ingredientIds.push(bun._id);
 
     ingredients.forEach((ingredient: TIngredient) => {
       ingredientIds.push(ingredient._id);
@@ -53,7 +57,6 @@ export const BurgerConstructor: FC = () => {
   };
 
   const closeOrderModal = () => {
-    dispatch(clearConstructor());
     dispatch(clearOrder());
   };
 

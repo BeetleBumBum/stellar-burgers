@@ -3,21 +3,19 @@ import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient } from '@utils-types';
 import { useParams } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from 'src/services/store';
+import { useDispatch, useSelector } from '../../services/store';
 import {
   clearOrder,
   fetchOrderByNumber
 } from '../../services/slices/orderSlice';
+import { getCurrentOrder, getIngredients } from '@selectors';
 
 export const OrderInfo: FC = () => {
   const { number } = useParams<{ number: string }>();
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch();
 
-  const orderData = useSelector((state: RootState) => state.order.currentOrder);
-  const ingredients = useSelector(
-    (state: RootState) => state.ingredients.items
-  );
+  const orderData = useSelector(getCurrentOrder);
+  const ingredients = useSelector(getIngredients);
 
   useEffect(() => {
     if (number) {

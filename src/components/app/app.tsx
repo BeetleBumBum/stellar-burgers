@@ -18,16 +18,20 @@ import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
 import { fetchUser } from '../../services/slices/userSlice';
+import { getAuthChecked } from '../../services/selectors';
+import { fetchIngredients } from '../../services/slices/ingredientsSlice';
+import { Preloader } from '@ui';
 
 const App = () => {
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const background = location.state?.background;
-  const { isAuthChecked } = useSelector((state) => state.user);
+  const isAuthChecked = useSelector(getAuthChecked);
 
   useEffect(() => {
     dispatch(fetchUser());
+    dispatch(fetchIngredients());
   }, [dispatch]);
 
   const handleModalClose = () => {
@@ -35,7 +39,11 @@ const App = () => {
   };
 
   if (!isAuthChecked) {
-    return <div className={styles.loading}>Загрузка...</div>;
+    return (
+      <div className={styles.loading}>
+        <Preloader />
+      </div>
+    );
   }
 
   return (

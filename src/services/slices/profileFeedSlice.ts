@@ -16,10 +16,7 @@ const initialState: ProfileFeedState = {
 
 export const fetchOrders = createAsyncThunk(
   'profileFeed/fetchOrders',
-  async () => {
-    const orders = await getOrdersApi();
-    return orders;
-  }
+  getOrdersApi
 );
 
 export const profileFeedSlice = createSlice({

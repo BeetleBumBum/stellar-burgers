@@ -4,34 +4,29 @@ import { TTabMode, TIngredient } from '@utils-types';
 import { BurgerIngredientsUI } from '../ui/burger-ingredients';
 import { useDispatch, useSelector } from '../../services/store';
 import { fetchIngredients } from '../../services/slices/ingredientsSlice';
+import {
+  getBuns,
+  getIngredients,
+  getIngredientsError,
+  getIngredientsLoading,
+  getMains,
+  getSauces
+} from '@selectors';
 
 export const BurgerIngredients: FC = () => {
   const dispatch = useDispatch();
 
-  const {
-    items: ingredients,
-    loading,
-    error
-  } = useSelector((state) => state.ingredients);
+  const ingredients = useSelector(getIngredients);
+  const loading = useSelector(getIngredientsLoading);
+  const error = useSelector(getIngredientsError);
 
   useEffect(() => {
     dispatch(fetchIngredients());
   }, [dispatch]);
 
-  const buns: TIngredient[] = useMemo(
-    () => ingredients.filter((ingredient) => ingredient.type === 'bun'),
-    [ingredients]
-  );
-
-  const mains: TIngredient[] = useMemo(
-    () => ingredients.filter((ingredient) => ingredient.type === 'main'),
-    [ingredients]
-  );
-
-  const sauces: TIngredient[] = useMemo(
-    () => ingredients.filter((ingredient) => ingredient.type === 'sauce'),
-    [ingredients]
-  );
+  const buns: TIngredient[] = useSelector(getBuns);
+  const mains: TIngredient[] = useSelector(getMains);
+  const sauces: TIngredient[] = useSelector(getSauces);
 
   const [currentTab, setCurrentTab] = useState<TTabMode>('bun');
   const titleBunRef = useRef<HTMLHeadingElement>(null);

@@ -1,9 +1,10 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { TIngredient } from '@utils-types';
+import { TConstructorIngredient, TIngredient } from '@utils-types';
+import { v4 as uuidv4 } from 'uuid';
 
 export interface ConstructorState {
   bun: TIngredient | null;
-  ingredients: TIngredient[];
+  ingredients: TConstructorIngredient[];
 }
 
 export const initialState: ConstructorState = {
@@ -18,30 +19,29 @@ export const constructorSlice = createSlice({
     addBun: (state, action: PayloadAction<TIngredient>) => {
       state.bun = action.payload;
     },
-    addIngredient: (state, action: PayloadAction<TIngredient>) => {
-      if (!Array.isArray(state.ingredients)) {
-        state.ingredients = [];
-      }
-      state.ingredients = [...state.ingredients, action.payload];
+    addIngredient: {
+      reducer: (state, action: PayloadAction<TConstructorIngredient>) => {
+        state.ingredients.push(action.payload);
+      },
+      prepare: (ingredient: TIngredient) => ({
+        payload: {
+          ...ingredient,
+          id: uuidv4()
+        }
+      })
     },
     removeIngredient: (state, action: PayloadAction<number>) => {
-      if (Array.isArray(state.ingredients)) {
-        const newIngredients = [...state.ingredients];
-        newIngredients.splice(action.payload, 1);
-        state.ingredients = newIngredients;
-      }
+      state.ingredients.splice(action.payload, 1);
     },
     moveIngredient: (
       state,
       action: PayloadAction<{ from: number; to: number }>
     ) => {
-      if (Array.isArray(state.ingredients)) {
-        const { from, to } = action.payload;
-        const newIngredients = [...state.ingredients];
-        const [movedItem] = newIngredients.splice(from, 1);
-        newIngredients.splice(to, 0, movedItem);
-        state.ingredients = newIngredients;
-      }
+      const { from, to } = action.payload;
+      const newIngredients = [...state.ingredients];
+      const [movedItem] = newIngredients.splice(from, 1);
+      newIngredients.splice(to, 0, movedItem);
+      state.ingredients = newIngredients;
     },
     clearConstructor: (state) => {
       state.bun = null;

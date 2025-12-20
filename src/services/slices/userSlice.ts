@@ -16,6 +16,8 @@ export const loginUser = createAsyncThunk(
   async (data: TLoginData, { rejectWithValue }) => {
     try {
       const response = await loginUserApi(data);
+      localStorage.setItem('refreshToken', response.refreshToken);
+      setCookie('accessToken', response.accessToken);
       return response;
     } catch (error) {
       return rejectWithValue(error);
@@ -28,6 +30,8 @@ export const registerUser = createAsyncThunk(
   async (data: TRegisterData, { rejectWithValue }) => {
     try {
       const response = await registerUserApi(data);
+      localStorage.setItem('refreshToken', response.refreshToken);
+      setCookie('accessToken', response.accessToken);
       return response;
     } catch (error) {
       console.error('Ошибка при регистрации пользователя:', error);
@@ -113,8 +117,6 @@ export const userSlice = createSlice({
         state.user = action.payload.user;
         state.isAuthChecked = true;
         state.error = null;
-        localStorage.setItem('refreshToken', action.payload.refreshToken);
-        setCookie('accessToken', action.payload.accessToken);
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -131,8 +133,6 @@ export const userSlice = createSlice({
         state.user = action.payload.user;
         state.isAuthChecked = true;
         state.error = null;
-        localStorage.setItem('refreshToken', action.payload.refreshToken);
-        setCookie('accessToken', action.payload.accessToken);
       })
       .addCase(registerUser.rejected, (state, action) => {
         state.loading = false;

@@ -2,17 +2,15 @@ import { FC, SyntheticEvent, useState } from 'react';
 import { RegisterUI } from '@ui-pages';
 import { useDispatch, useSelector } from '../../services/store';
 import { registerUser } from '../../services/slices/userSlice';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { getUserError } from '@selectors';
 
 export const Register: FC = () => {
   const [userName, setUserName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const dispatch = useDispatch();
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { error } = useSelector((state) => state.user);
 
+  const error = useSelector(getUserError);
   const handleSubmit = async (e: SyntheticEvent) => {
     e.preventDefault();
 
@@ -21,18 +19,7 @@ export const Register: FC = () => {
     }
 
     try {
-      const resultAction = await dispatch(
-        registerUser({
-          name: userName,
-          email,
-          password
-        })
-      );
-
-      if (registerUser.fulfilled.match(resultAction)) {
-        const from = location.state?.from || '/';
-        navigate(from);
-      }
+      await dispatch(registerUser({ name: userName, email, password }));
     } catch (error) {
       console.error('Ошибка', error);
     }

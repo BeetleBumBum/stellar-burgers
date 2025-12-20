@@ -45,3 +45,13 @@ export const getUser = (state: RootState) => state.user.user;
 export const getAuthChecked = (state: RootState) => state.user.isAuthChecked;
 export const getUserLoading = (state: RootState) => state.user.loading;
 export const getUserError = (state: RootState) => state.user.error;
+
+// Лента заказов
+export const getFeeds = (state: RootState) => state.feed.orders;
+export const getTotal = (state: RootState) => state.feed.total;
+export const getTotalToday = (state: RootState) => state.feed.totalToday;
+
+// Лента заказов профиля
+export const getProfileFeeds = (state: RootState) => state.profileFeed.orders;
+export const getProfileFeedError = (state: RootState) =>
+  state.profileFeed.error;

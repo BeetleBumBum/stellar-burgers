@@ -1,14 +1,14 @@
 import { ProfileOrdersUI } from '@ui-pages';
 import { FC, useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector } from '../../services/store';
 import { fetchOrders } from '../../services/slices/profileFeedSlice';
-import { AppDispatch, RootState } from '../../services/store';
+import { getProfileFeedError, getProfileFeeds } from '@selectors';
 
 export const ProfileOrders: FC = () => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch();
 
-  const orders = useSelector((state: RootState) => state.profileFeed.orders);
-  const error = useSelector((state: RootState) => state.profileFeed.error);
+  const orders = useSelector(getProfileFeeds);
+  const error = useSelector(getProfileFeedError);
 
   useEffect(() => {
     dispatch(fetchOrders());
