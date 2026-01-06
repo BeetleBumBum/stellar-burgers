@@ -1,14 +1,32 @@
-import { useState, useRef, useEffect, FC } from 'react';
+import { useState, useRef, useEffect, FC, useMemo } from 'react';
 import { useInView } from 'react-intersection-observer';
-
-import { TTabMode } from '@utils-types';
+import { TTabMode, TIngredient } from '@utils-types';
 import { BurgerIngredientsUI } from '../ui/burger-ingredients';
+import { useDispatch, useSelector } from '../../services/store';
+import { fetchIngredients } from '../../services/slices/ingredientsSlice';
+import {
+  getBuns,
+  getIngredients,
+  getIngredientsError,
+  getIngredientsLoading,
+  getMains,
+  getSauces
+} from '@selectors';
 
 export const BurgerIngredients: FC = () => {
-  /** TODO: взять переменные из стора */
-  const buns = [];
-  const mains = [];
-  const sauces = [];
+  const dispatch = useDispatch();
+
+  const ingredients = useSelector(getIngredients);
+  const loading = useSelector(getIngredientsLoading);
+  const error = useSelector(getIngredientsError);
+
+  useEffect(() => {
+    dispatch(fetchIngredients());
+  }, [dispatch]);
+
+  const buns: TIngredient[] = useSelector(getBuns);
+  const mains: TIngredient[] = useSelector(getMains);
+  const sauces: TIngredient[] = useSelector(getSauces);
 
   const [currentTab, setCurrentTab] = useState<TTabMode>('bun');
   const titleBunRef = useRef<HTMLHeadingElement>(null);
@@ -47,7 +65,50 @@ export const BurgerIngredients: FC = () => {
       titleSaucesRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  return null;
+  if (loading) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '200px'
+        }}
+      >
+        <p>Загрузка ингредиентов...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '200px'
+        }}
+      >
+        <p>Ошибка: {error}</p>
+      </div>
+    );
+  }
+
+  if (ingredients.length === 0 && !loading) {
+    return (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          height: '200px'
+        }}
+      >
+        <p>Нет доступных ингредиентов</p>
+      </div>
+    );
+  }
 
   return (
     <BurgerIngredientsUI

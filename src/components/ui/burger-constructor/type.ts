@@ -6,5 +6,6 @@ export type BurgerConstructorUIProps = {
   price: number;
   orderModalData: TOrder | null;
   onOrderClick: () => void;
+  onDeleteIngredient?: (index: number) => void;
   closeOrderModal: () => void;
 };
