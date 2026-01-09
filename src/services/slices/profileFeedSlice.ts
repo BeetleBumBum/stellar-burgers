@@ -38,6 +38,7 @@ export const profileFeedSlice = createSlice({
         (state, action: PayloadAction<TOrder[]>) => {
           state.loading = false;
           state.orders = action.payload;
+          state.error = null;
         }
       )
       .addCase(fetchOrders.rejected, (state, action) => {
