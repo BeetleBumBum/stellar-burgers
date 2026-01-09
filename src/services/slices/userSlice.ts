@@ -80,7 +80,7 @@ export const logoutUser = createAsyncThunk(
   }
 );
 
-type TUserState = {
+export type TUserState = {
   user: TUser | null;
   isAuthChecked: boolean;
   loading: boolean;
@@ -148,6 +148,7 @@ export const userSlice = createSlice({
         state.isAuthChecked = true;
       })
       .addCase(fetchUser.rejected, (state) => {
+        state.loading = false;
         state.user = null;
         state.isAuthChecked = true;
       })

@@ -1,0 +1,82 @@
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "1",
+      "name": "Тестовая булка из космоса",
+      "type": "bun",
+      "proteins": 10,
+      "fat": 20,
+      "carbohydrates": 30,
+      "calories": 40,
+      "price": 10000,
+      "image": "https://example.com/bun1.png",
+      "image_mobile": "https://example.com/bun-mobile1.png",
+      "image_large": "https://example.com/bun-large1.png"
+    },
+    {
+      "_id": "2",
+      "name": "Ещё одна тестовая булка из космоса",
+      "type": "bun",
+      "proteins": 15,
+      "fat": 25,
+      "carbohydrates": 35,
+      "calories": 45,
+      "price": 15000,
+      "image": "https://example.com/bun2.png",
+      "image_mobile": "https://example.com/bun-mobile2.png",
+      "image_large": "https://example.com/bun-large2.png"
+    },
+    {
+      "_id": "3",
+      "name": "Тестовая начинка из космоса",
+      "type": "main",
+      "proteins": 10,
+      "fat": 20,
+      "carbohydrates": 30,
+      "calories": 40,
+      "price": 10000,
+      "image": "https://example.com/main1.png",
+      "image_mobile": "https://example.com/main-mobile1.png",
+      "image_large": "https://example.com/main-large1.png"
+    },
+    {
+      "_id": "4",
+      "name": "Вторая тестовая начинка из космоса",
+      "type": "main",
+      "proteins": 15,
+      "fat": 25,
+      "carbohydrates": 35,
+      "calories": 45,
+      "price": 15000,
+      "image": "https://example.com/main2.png",
+      "image_mobile": "https://example.com/main-mobile2.png",
+      "image_large": "https://example.com/main-large2.png"
+    },
+    {
+      "_id": "5",
+      "name": "Тестовый соус из космоса",
+      "type": "sauce",
+      "proteins": 10,
+      "fat": 20,
+      "carbohydrates": 30,
+      "calories": 40,
+      "price": 10000,
+      "image": "https://example.com/sauce1.png",
+      "image_mobile": "https://example.com/sauce-mobile1.png",
+      "image_large": "https://example.com/sauce-large1.png"
+    },
+    {
+      "_id": "6",
+      "name": "Второй тестовый соус из космоса",
+      "type": "sauce",
+      "proteins": 15,
+      "fat": 25,
+      "carbohydrates": 35,
+      "calories": 45,
+      "price": 15000,
+      "image": "https://example.com/sauce2.png",
+      "image_mobile": "https://example.com/sauce-mobile2.png",
+      "image_large": "https://example.com/sauce-large2.png"
+    }
+]}

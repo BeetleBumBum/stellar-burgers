@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "name": "Тестовый заказ 1",
+  "order": { 
+    "_id": "1",
+    "status": "done",
+    "name": "Тестовый заказ 1",
+    "createdAt": "2026-01-01T15:00:00.000Z",
+    "updatedAt": "2026-01-01T15:00:00.000Z",
+    "number": 3,
+    "ingredients": ["1", "1", "3"]
+  }
+}

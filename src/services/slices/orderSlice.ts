@@ -36,7 +36,7 @@ export const fetchOrderByNumber = createAsyncThunk(
   }
 );
 
-type TOrderState = {
+export type TOrderState = {
   currentOrder: TOrder | null;
   loading: boolean;
   error: string | null;

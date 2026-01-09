@@ -2,7 +2,7 @@ import { getFeedsApi } from '@api';
 import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { TOrder, TOrdersData } from '@utils-types';
 
-interface FeedState extends TOrdersData {
+export interface FeedState extends TOrdersData {
   isLoading: boolean;
   error: string | null;
 }
@@ -41,6 +41,7 @@ export const feedSlice = createSlice({
         fetchFeeds.fulfilled,
         (state, action: PayloadAction<TOrdersData>) => {
           state.isLoading = false;
+          state.error = null;
           state.orders = action.payload.orders;
           state.total = action.payload.total;
           state.totalToday = action.payload.totalToday;
@@ -55,4 +56,3 @@ export const feedSlice = createSlice({
 });
 
 export const { addNewOrder, clearError, resetFeed } = feedSlice.actions;
-export const feedReducer = feedSlice.reducer;
